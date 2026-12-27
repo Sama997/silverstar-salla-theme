@@ -1,11 +1,32 @@
 {% extends "layouts.master" %}
 
-{% block title %}سيلفر ستار | مكانس جاف ورطب وتجفيف سيراميك{% endblock %}
+{% block title %}سيلفر ستار | مكانس جاف ورطب{% endblock %}
 
 {% block content %}
-  {% include 'components/home/hero.twig' %}
-  {% include 'components/home/technical-advantages.twig' %}
-  {% include 'components/home/featured-products.twig' %}
-  {% include 'components/home/comparison.twig' %}
-  {% include 'components/home/proof.twig' %}
+  {% if theme.settings.get('ss_ready_home', true) %}
+    {# ترتيب تصميم فقما كما هو #}
+    <div class="ss-chapter ss-chapter--1">
+      {% include 'components/home/hero.twig' %}
+      {% include 'components/home/trust-bar.twig' %}
+      {% include 'components/home/before-after.twig' %}
+      {% include 'components/home/model-compare.twig' %}
+    </div>
+    <div class="ss-chapter ss-chapter--2">
+      {% include 'components/home/video-stories.twig' %}
+      {% include 'components/home/vacuum-finder.twig' %}
+    </div>
+    <div class="ss-chapter ss-chapter--3">
+      {% include 'components/home/use-cases.twig' %}
+      {% include 'components/home/cleaning-bundle.twig' %}
+      {% include 'components/home/spare-parts.twig' %}
+    </div>
+    <div class="ss-chapter ss-chapter--4">
+      {% include 'components/home/testimonials.twig' %}
+      {% include 'components/home/melissa-section.twig' %}
+      {% include 'components/home/faq.twig' %}
+    </div>
+  {% else %}
+    {# الترتيب والمحتوى من لوحة سلة #}
+    <div class="ss-chapter ss-chapter--1">{% component home %}</div>
+  {% endif %}
 {% endblock %}

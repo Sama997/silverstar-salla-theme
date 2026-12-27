@@ -1,0 +1,21 @@
+{% set c = component|default({}) %}
+{% set parts = c.parts|default([
+  { title: 'رأس الكنس الرطب', image: 'images/store/spare.webp'|asset, url: '/wGvgpx' },
+  { title: 'خرطوم', image: 'images/store/pipe.webp'|asset, url: '/ydBKNWG' },
+  { title: 'أعمدة', image: 'images/store/tube.webp'|asset, url: '/ePZQAaK' }
+]) %}
+<section id="parts" class="ss-section" aria-labelledby="ss-parts-title">
+  <div class="ss-wrap">
+    <div class="ss-parts">
+      <div>
+        {% include 'components/silverstar/heading.twig' with { id: 'ss-parts-title', center: false, tag: c.tag|default('عناية تدوم'), title: c.title|default('جهازك يحتاج قطعة؟'), text: c.text|default('رؤوس تنظيف، خراطيم، وأعمدة أصلية. اعثر على القطعة المناسبة لموديلك.') } %}
+        <a class="ss-button ss-button--primary" href="{{ c.button_url|default('/category/VDbQmv') }}">{{ c.button_label|default('تصفّح قطع الغيار') }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 18 } %}</a>
+      </div>
+      <div class="ss-parts__grid">
+        {% for part in parts %}
+          <a href="{{ part.url }}"><img src="{{ part.image }}" alt="" loading="lazy" decoding="async">{{ part.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

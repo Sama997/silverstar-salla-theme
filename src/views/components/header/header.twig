@@ -1,36 +1,65 @@
-<header class="ss-header" data-ss-header>
-  <div class="ss-announcement" role="note">
-    <span>شحن داخل المملكة</span>
-    <span>دفع آمن عبر مدى، Apple Pay، تابي وتمارا</span>
-    <span>ضمان وخدمة ما بعد البيع</span>
+{% set nav = [
+  { label: 'الرئيسية', url: '/' },
+  { label: 'المكانس', url: '/category/rxzYvQ' },
+  { label: 'حلول التنظيف', url: '/category/lnnenW' },
+  { label: 'المعطرات', url: '/category/wXYngW' },
+  { label: 'قطع الغيار', url: '/category/VDbQmv' },
+  { label: 'الضمان والصيانة', url: '/redirect/pages/429108398' }
+] %}
+{% set notices = [
+  { icon: 'truck', text: theme.settings.get('ss_notice_1', 'شحن مجاني على المنتجات المؤهلة') },
+  { icon: 'shield', text: theme.settings.get('ss_notice_2', 'ضمان سنتين على المكانس') }
+] %}
+<div class="ss-notice" data-ss-notice role="group" aria-label="إعلانات المتجر">
+  <button type="button" data-ss-notice-step="-1" aria-label="الرسالة السابقة">{% include 'components/silverstar/icon.twig' with { name: 'chevron', size: 14 } %}</button>
+  <div aria-live="polite">
+    {% for notice in notices %}
+      <p data-ss-notice-item{% if not loop.first %} hidden{% endif %}>{% include 'components/silverstar/icon.twig' with { name: notice.icon, size: 17 } %} {{ notice.text }}</p>
+    {% endfor %}
   </div>
+  <button type="button" class="ss-notice__next" data-ss-notice-step="1" aria-label="الرسالة التالية">{% include 'components/silverstar/icon.twig' with { name: 'chevron', size: 14 } %}</button>
+</div>
 
-  <div class="ss-header__bar">
-    <a class="ss-brand" href="/" aria-label="العودة إلى الصفحة الرئيسية">
-      <img src="{{ 'images/silverstar-logo-mark.png'|asset }}" alt="شعار سيلفر ستار" width="56" height="56">
-      <span>
-        <strong>سيلفر ستار</strong>
-        <small>مكانس جاف ورطب</small>
-      </span>
-    </a>
-
-    <nav class="ss-nav" aria-label="التنقل الرئيسي" data-ss-nav>
-      <a href="/">الرئيسية</a>
-      <a href="/categories">الأقسام</a>
-      <a href="/search?q=مكنسة">المكانس</a>
-      <a href="/search?q=قطع%20الغيار">قطع الغيار</a>
-      <a href="/pages/contact-us">تواصل معنا</a>
+<header class="ss-header">
+  <div class="ss-wrap ss-header__bar">
+    <button type="button" class="ss-icon-button ss-header__menu" data-ss-menu-open aria-label="القائمة" aria-haspopup="dialog">{% include 'components/silverstar/icon.twig' with { name: 'menu', size: 22 } %}</button>
+    <a class="ss-header__logo" href="/" aria-label="سيلفر ستار — الرئيسية"><img src="{{ 'images/store/logo.webp'|asset }}" alt="Silver Star+"></a>
+    <nav class="ss-nav" aria-label="التنقل الرئيسي">
+      {% for item in nav %}<a href="{{ item.url }}" data-ss-nav-link>{{ item.label }}</a>{% endfor %}
     </nav>
-
     <div class="ss-header__tools">
-      <salla-search inline></salla-search>
-      <salla-user-menu></salla-user-menu>
-      <salla-cart-summary></salla-cart-summary>
-      <button class="ss-menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" data-ss-menu-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <button type="button" class="ss-icon-button" data-ss-search aria-label="بحث">{% include 'components/silverstar/icon.twig' with { name: 'search', size: 21 } %}</button>
+      {% if user.type|default('guest') == 'user' %}
+        <salla-user-menu avatar-only show-header></salla-user-menu>
+      {% else %}
+        <button type="button" class="ss-icon-button" data-ss-login aria-label="حسابي">{% include 'components/silverstar/icon.twig' with { name: 'user', size: 21 } %}</button>
+      {% endif %}
+      <salla-cart-summary class="ss-cart-link"><span slot="icon">{% include 'components/silverstar/icon.twig' with { name: 'bag', size: 22 } %}</span></salla-cart-summary>
     </div>
   </div>
 </header>
+
+<dialog class="ss-dialog ss-dialog--drawer" data-ss-menu aria-labelledby="ss-menu-title">
+  <div class="ss-dialog__panel">
+    <div class="ss-dialog__head">
+      <h2 id="ss-menu-title">القائمة</h2>
+      <button type="button" class="ss-icon-button" data-ss-dialog-close aria-label="إغلاق">{% include 'components/silverstar/icon.twig' with { name: 'close', size: 20 } %}</button>
+    </div>
+    <nav class="ss-drawer-nav" aria-label="أقسام المتجر">
+      {% for item in nav|merge([{ label: 'أدوات التنظيف', url: '/category/QlBEyv' }, { label: 'أجهزة الشعر', url: '/category/gAeyeg' }]) %}
+        <a href="{{ item.url }}">{{ item.label }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</dialog>
+
+<nav class="ss-tabbar" aria-label="التنقل السريع">
+  <a href="/" data-ss-nav-link>{% include 'components/silverstar/icon.twig' with { name: 'home', size: 20 } %}الرئيسية</a>
+  <button type="button" data-ss-menu-open aria-haspopup="dialog">{% include 'components/silverstar/icon.twig' with { name: 'grid', size: 20 } %}الأقسام</button>
+  {% if user.type|default('guest') == 'user' %}
+    <a href="/profile" data-ss-nav-link>{% include 'components/silverstar/icon.twig' with { name: 'user', size: 20 } %}حسابي</a>
+  {% else %}
+    <button type="button" data-ss-login>{% include 'components/silverstar/icon.twig' with { name: 'user', size: 20 } %}حسابي</button>
+  {% endif %}
+  <button type="button" data-ss-search>{% include 'components/silverstar/icon.twig' with { name: 'search', size: 20 } %}البحث</button>
+</nav>

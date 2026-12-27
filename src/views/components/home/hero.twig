@@ -1,34 +1,52 @@
-<section class="ss-hero" aria-labelledby="ss-hero-title">
-  <div class="ss-hero__content ss-reveal">
-    <p class="ss-kicker">تنظيف جاف ورطب وتجفيف سيراميك</p>
-    <h1 id="ss-hero-title">سيلفر ستار</h1>
-    <p class="ss-hero__lead">قوة شفط 1800 واط وتجربة تنظيف مصممة للأرضيات، الأثاث، الزوايا، والبقايا الرطبة بدون تعقيد.</p>
-    <div class="ss-hero__actions">
-      <a class="ss-button ss-button--primary" href="/search?q=مكنسة%20سيلفر%20ستار">تسوق المكانس</a>
-      <a class="ss-button ss-button--secondary" href="#ss-proof">شاهد التجربة</a>
+{% set c = component|default({}) %}
+{% set slides = c.slides|default([
+  { image: 'images/store/hero.webp'|asset, image_mobile: 'images/store/hero-mobile.webp'|asset, model: 'HY30B', capacity: '30', power: '2000', use: 'للفلل والمساحات الواسعة' },
+  { image: 'images/store/hero-15.webp'|asset, image_mobile: 'images/store/hero-15-mobile.webp'|asset, model: 'HY15B', capacity: '15', power: '1800', use: 'للشقق والتنظيف اليومي' }
+]) %}
+<section class="ss-hero ss-wrap" data-ss-hero aria-labelledby="ss-hero-title">
+  <div class="ss-hero__gallery" role="group" aria-label="معرض موديلات المكانس">
+    <div id="ss-hero-models" class="ss-hero__stage">
+      <div class="ss-hero__frame">
+        {% for slide in slides %}
+          <picture class="ss-hero__slide{{ loop.first ? ' is-active' : '' }}" data-ss-hero-slide{% if not loop.first %} aria-hidden="true"{% endif %}>
+            {% if slide.image_mobile|default('') %}<source media="(max-width: 767px)" srcset="{{ slide.image_mobile }}">{% endif %}
+            <img src="{{ slide.image }}" alt="مكنسة سيلفر ستار {{ slide.capacity }} لتر" decoding="async" fetchpriority="{{ loop.first ? 'high' : 'low' }}">
+          </picture>
+        {% endfor %}
+      </div>
+      <div class="ss-hero__specs">
+        {% for slide in slides %}
+          <div class="ss-hero__spec{{ loop.first ? ' is-active' : '' }}" data-ss-hero-spec{% if not loop.first %} aria-hidden="true"{% endif %}>
+            <div class="ss-hero__facts">
+              <bdi class="ss-chip">{{ slide.model }}</bdi>
+              <span>{% include 'components/silverstar/icon.twig' with { name: 'box', size: 16 } %} سعة <bdi>{{ slide.capacity }}</bdi> لتر</span>
+              <span>{% include 'components/silverstar/icon.twig' with { name: 'bolt', size: 16 } %} قوة <bdi>{{ slide.power }}</bdi> واط</span>
+            </div>
+            <p>{% include 'components/silverstar/icon.twig' with { name: 'drop', size: 16 } %} تنظيف جاف ورطب · {{ slide.use }}</p>
+          </div>
+        {% endfor %}
+      </div>
     </div>
-    <dl class="ss-hero__metrics" aria-label="أرقام مهمة">
-      <div>
-        <dt>1800W</dt>
-        <dd>قوة المحرك</dd>
+    {% if slides|length > 1 %}
+      <div class="ss-hero__controls">
+        {% for slide in slides %}
+          <button type="button" data-ss-hero-pick="{{ loop.index0 }}" aria-controls="ss-hero-models" aria-pressed="{{ loop.first ? 'true' : 'false' }}">{{ slide.capacity }} لتر</button>
+        {% endfor %}
+        <button type="button" class="ss-hero__toggle" data-ss-hero-toggle aria-controls="ss-hero-models" aria-label="إيقاف التبديل التلقائي" hidden>
+          <span class="ss-hero__pause" aria-hidden="true"></span>
+          {% include 'components/silverstar/icon.twig' with { name: 'play', size: 17 } %}
+        </button>
       </div>
-      <div>
-        <dt>15L / 30L</dt>
-        <dd>سعات عملية</dd>
-      </div>
-      <div>
-        <dt>100%</dt>
-        <dd>تجفيف سيراميك في التجربة</dd>
-      </div>
-    </dl>
+    {% endif %}
   </div>
 
-  <div class="ss-hero__media ss-reveal" aria-label="مكنسة سيلفر ستار">
-    <img class="ss-hero__product" src="{{ 'images/vacuum-pro.png'|asset }}" alt="مكنسة سيلفر ستار للجاف والرطب" width="640" height="960" fetchpriority="high">
-    <div class="ss-hero__panel" aria-hidden="true">
-      <span>جاف</span>
-      <span>رطب</span>
-      <span>سيراميك</span>
+  <div class="ss-hero__copy">
+    <p class="ss-hero__tag">{% include 'components/silverstar/icon.twig' with { name: 'spark', size: 16 } %} {{ c.tag|default('خبرة سعودية في التنظيف') }}</p>
+    <h1 id="ss-hero-title">{{ c.title|default('جاف ورطب.') }} <span>{{ c.title_accent|default('بجهاز واحد.') }}</span></h1>
+    <p class="ss-hero__lead">{{ c.text|default('من الغبار إلى السوائل. قارن بين سعة 15 و30 لتر واختر الأنسب لبيتك.') }}</p>
+    <div class="ss-hero__actions">
+      <a class="ss-button ss-button--primary" href="{{ c.primary_url|default('#finder') }}">{{ c.primary_label|default('اختر مكنستك') }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 18 } %}</a>
+      <a class="ss-button ss-button--soft" href="{{ c.secondary_url|default('#compare') }}">{% include 'components/silverstar/icon.twig' with { name: 'compare', size: 17 } %} {{ c.secondary_label|default('قارن الموديلات') }}</a>
     </div>
   </div>
 </section>

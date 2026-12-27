@@ -4,22 +4,27 @@
   {% hook 'head:start' %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#005295">
-  <title>{% block title %}سيلفر ستار | مكانس جاف ورطب وتجفيف سيراميك{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}متجر سيلفر ستار للمكانس الجافة والرطبة عالية التحمل مع حلول عملية لتنظيف وتجفيف السيراميك داخل المملكة.{% endblock %}">
+  <meta name="theme-color" content="#08192b">
+  <title>{% block title %}سيلفر ستار | مكانس جاف ورطب{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}مكانس سيلفر ستار للتنظيف الجاف والرطب بسعة 15 و30 لتر، مع المعطرات وقطع الغيار الأصلية وضمان سنتين على المكانس.{% endblock %}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:title" content="{% block og_title %}سيلفر ستار | مكانس جاف ورطب وتجفيف سيراميك{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}مكانس سيلفر ستار للجاف والرطب وتجفيف السيراميك مع تجربة شراء واضحة ودفع آمن وخدمة ما بعد البيع.{% endblock %}">
-  <meta property="og:image" content="{% block og_image %}{{ 'images/vacuum-pro.png'|asset }}{% endblock %}">
-  <link rel="preload" as="image" href="{{ 'images/vacuum-pro.png'|asset }}">
+  <meta property="og:title" content="{% block og_title %}سيلفر ستار | مكانس جاف ورطب{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}مكانس سيلفر ستار للتنظيف الجاف والرطب بسعة 15 و30 لتر، مع المعطرات وقطع الغيار الأصلية.{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{{ 'images/store/hero.webp'|asset }}{% endblock %}">
+  <link rel="icon" href="{{ 'images/store/mark.webp'|asset }}" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap">
+  {# app.css يحمل أنماط مكونات سلة الأصلية، ثم تأتي هوية سيلفر ستار فوقها #}
+  <link rel="stylesheet" href="{{ 'app.css'|asset }}">
   <link rel="stylesheet" href="{{ 'styles/silverstar.css'|asset }}">
   {% hook 'head' %}
   {% block head %}{% endblock %}
   {% hook 'head:end' %}
 </head>
-<body class="ss-theme ss-rtl {{ page.slug|default('') }}">
+<body class="ss-theme ss-rtl {{ page.slug|default('')|replace({'.': '-'}) }}">
   {% hook 'body:start' %}
-  <a class="ss-skip-link" href="#ss-main">تجاوز إلى المحتوى</a>
+  <a class="ss-skip-link" href="#ss-main">تخطَّ إلى المحتوى</a>
 
   {% include 'components/header/header.twig' %}
 
@@ -28,6 +33,20 @@
   </main>
 
   {% include 'components/footer/footer.twig' %}
+
+  <salla-search></salla-search>
+  <salla-offer-modal></salla-offer-modal>
+  {% if user.type|default('guest') == 'guest' %}<salla-login-modal></salla-login-modal>{% endif %}
+
+  <dialog class="ss-dialog" data-ss-dialog aria-labelledby="ss-dialog-title">
+    <div class="ss-dialog__panel">
+      <div class="ss-dialog__head">
+        <h2 id="ss-dialog-title" data-ss-dialog-title></h2>
+        <button type="button" class="ss-icon-button" data-ss-dialog-close aria-label="إغلاق">{% include 'components/silverstar/icon.twig' with { name: 'close', size: 20 } %}</button>
+      </div>
+      <div class="ss-dialog__body" data-ss-dialog-body></div>
+    </div>
+  </dialog>
 
   <script defer src="{{ 'js/silverstar.js'|asset }}"></script>
   {% block scripts %}{% endblock %}

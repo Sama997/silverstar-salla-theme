@@ -1,0 +1,30 @@
+{% set c = component|default({}) %}
+{% set has_custom = c.before_image|default('') or c.after_image|default('') %}
+{% set before_image = c.before_image|default(has_custom ? '' : 'images/store/before.webp'|asset) %}
+{% set after_image = c.after_image|default(has_custom ? '' : 'images/store/after.webp'|asset) %}
+{# لا تُعرض المقارنة إلا بالصورتين معاً، ولا تُخلط صورة التاجر بصورة التصميم #}
+{% if before_image and after_image %}
+<section id="spill-demo" class="ss-section" aria-labelledby="ss-spill-title">
+  <div class="ss-wrap">
+    <div class="ss-ba" data-ss-compare style="--ss-split: 50%">
+      <div class="ss-ba__media" dir="ltr">
+        <img src="{{ after_image }}" alt="الأرضية بعد شفط السوائل" loading="lazy" decoding="async">
+        <img class="ss-ba__before" src="{{ before_image }}" alt="الأرضية قبل شفط السوائل" loading="lazy" decoding="async">
+        <span class="ss-ba__label ss-ba__label--before">قبل</span>
+        <span class="ss-ba__label ss-ba__label--after">بعد</span>
+        <span class="ss-ba__line" aria-hidden="true"><span>{% include 'components/silverstar/icon.twig' with { name: 'compare', size: 19 } %}</span></span>
+      </div>
+      <div class="ss-ba__copy">
+        <p class="ss-ba__tag">{% include 'components/silverstar/icon.twig' with { name: 'drop', size: 16 } %} {{ c.tag|default('أكثر من مجرد مكنسة') }}</p>
+        <h2 id="ss-spill-title">{{ c.title|default('انسكب سائل؟ شفطه بنفس المكنسة') }}</h2>
+        <p>{{ c.text|default('حرّك المؤشر لمقارنة الأرضية قبل الشفط وبعده من نفس التجربة.') }}</p>
+        <input dir="ltr" type="range" min="0" max="100" value="50" data-ss-compare-range aria-label="مؤشر المقارنة بين قبل وبعد شفط السوائل">
+        <div class="ss-ba__actions">
+          <button type="button" class="ss-button ss-button--primary" data-ss-video="{{ c.video_url|default('https://selia-tech.github.io/videos/video-2025-12-31T10-31-34-857Z-saxd2d.mp4') }}" data-ss-video-title="شاهد الشفط الفعلي">{% include 'components/silverstar/icon.twig' with { name: 'play', size: 17 } %} شاهد الشفط الفعلي</button>
+          <a class="ss-button ss-button--outline" href="#uses">شاهد الاستخدامات</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

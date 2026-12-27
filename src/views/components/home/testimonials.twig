@@ -1,0 +1,9 @@
+{% set c = component|default({}) %}
+{# الآراء تُقرأ من تقييمات المتجر الفعلية في سلة، ولا تُكتب أسماء عملاء داخل الثيم #}
+<section id="testimonials" class="ss-section" aria-labelledby="ss-testimonials-title">
+  <div class="ss-wrap">
+    {% include 'components/silverstar/heading.twig' with { id: 'ss-testimonials-title', center: true, tag: c.tag|default('من تجارب العملاء'), title: c.title|default('رأي من جرّبها'), text: c.text|default('آراء منشورة من عملاء متجر سيلفر ستار.') } %}
+    <salla-reviews class="ss-reviews" type="testimonials" limit="9"></salla-reviews>
+    <p class="ss-center"><a class="ss-button ss-button--outline" href="/testimonials">جميع آراء العملاء {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</a></p>
+  </div>
+</section>

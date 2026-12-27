@@ -1,0 +1,28 @@
+{% set c = component|default({}) %}
+{% set bundle_ids = c.product_ids|default('1042199486,1957107481,524717619') %}
+{% set scents = c.scents|default([
+  { title: 'رائحة الحرم', product_id: '568772882', image: 'images/store/haram.webp'|asset, url: '/gZwlQxW' },
+  { title: 'نسيم الوادي', product_id: '1024883265', image: 'images/store/valley.webp'|asset, url: '/onglQwj' },
+  { title: 'أكوا', product_id: '1133558114', image: 'images/store/aqua.webp'|asset, url: '/Vqmogdq' },
+  { title: 'انتعاش الصنوبر', product_id: '1306989663', image: 'images/store/pine.webp'|asset, url: '/WlmNgwV' }
+]) %}
+<section id="bundles" class="ss-section" aria-labelledby="ss-bundles-title">
+  <div class="ss-wrap">
+    {% include 'components/silverstar/heading.twig' with { id: 'ss-bundles-title', center: false, tag: c.tag|default('تنظيف وتعطير'), title: c.title|default('من أول شفطة إلى آخر لمسة'), text: c.text|default('المكنسة مع بكج سيلفر كلين منتج مستقل. ويمكن شراء الروائح الأربع بشكل منفصل.') } %}
+    <salla-products-list class="ss-products ss-products--3" source="selected" source-value="[{{ bundle_ids }}]" limit="6"></salla-products-list>
+    <div class="ss-scents">
+      <h3>{% include 'components/silverstar/icon.twig' with { name: 'drop', size: 18 } %} {{ c.scents_title|default('الروائح العطرية للأرضيات') }}</h3>
+      <div class="ss-scents__grid">
+        {% for scent in scents %}
+          <a href="{{ scent.url }}">
+            <span class="ss-scents__image"><img src="{{ scent.image }}" alt="" loading="lazy" decoding="async"></span>
+            <span class="ss-scents__foot">
+              <span><strong>{{ scent.title }}</strong><bdi class="ss-price" data-ss-price="{{ scent.product_id|default('') }}" hidden></bdi></span>
+              {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 15 } %}
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

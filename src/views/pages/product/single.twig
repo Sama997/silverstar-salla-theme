@@ -1,130 +1,128 @@
 {% extends "layouts.master" %}
 
 {% block title %}{{ product.name|default('منتج سيلفر ستار') }} | سيلفر ستار{% endblock %}
-{% block meta_description %}{{ product.subtitle|default('مكنسة سيلفر ستار للجاف والرطب بقوة شفط عالية وتجربة مناسبة للأرضيات الصلبة والسيراميك.')|striptags|slice(0, 155) }}{% endblock %}
+{% block meta_description %}{{ product.subtitle|default(product.description|default(product.name|default('')))|striptags|slice(0, 155) }}{% endblock %}
 {% block og_type %}product{% endblock %}
 {% block og_title %}{{ product.name|default('منتج سيلفر ستار') }} | سيلفر ستار{% endblock %}
-{% block og_description %}{{ product.subtitle|default('مكانس سيلفر ستار للجاف والرطب مع دفع آمن وخدمة ما بعد البيع.')|striptags|slice(0, 155) }}{% endblock %}
-{% block og_image %}{{ product.image.url|default(product.image|default('images/vacuum-pro.png'|asset)) }}{% endblock %}
+{% block og_description %}{{ product.subtitle|default(product.description|default(product.name|default('')))|striptags|slice(0, 155) }}{% endblock %}
+{% block og_image %}{{ product.image.url|default(product.image|default('images/store/hero.webp'|asset)) }}{% endblock %}
 
 {% block content %}
-  {% component breadcrumbs %}
-
+  {% set main_image = product.image.url|default(product.image|default('')) %}
   {% set images = product.images|default([]) %}
-  {% set main_image = product.image.url|default(product.image|default('images/vacuum-pro.png'|asset)) %}
+  {# موديلات المكانس وبكجاتها فقط، بالمعرّف لا بالاسم #}
+  {% set hy30 = { model: 'HY30B', capacity: '30', power: '2000' } %}
+  {% set hy15 = { model: 'HY15B', capacity: '15', power: '1800' } %}
+  {% set product_key = product.id ~ '' %}
+  {% set spec = product_key in ['591229828', '1957107481'] ? hy30 : (product_key in ['1247436816', '1042199486'] ? hy15 : null) %}
 
-  <article class="ss-pdp" data-ss-product-page data-product-id="{{ product.id|default('') }}">
-    <section class="ss-pdp__gallery" aria-label="صور المنتج">
-      <div class="ss-pdp__main-image">
-        <img src="{{ main_image }}" alt="{{ product.name|default('مكنسة سيلفر ستار') }}" fetchpriority="high">
-      </div>
-
-      {% if images|length %}
-        <div class="ss-pdp__thumbs">
-          {% for image in images|slice(0, 6) %}
-            <button type="button" data-ss-thumb="{{ image.url|default(image) }}" aria-label="عرض صورة {{ loop.index }}">
-              <img src="{{ image.url|default(image) }}" alt="" loading="lazy">
-            </button>
-          {% endfor %}
+  <div class="ss-wrap ss-pdp-wrap">
+    <salla-breadcrumb></salla-breadcrumb>
+    <article class="ss-pdp" data-ss-product-page>
+      <section class="ss-pdp__gallery" aria-label="صور المنتج">
+        <div class="ss-pdp__main">
+          <img src="{{ images|length ? images[0].url|default(images[0]) : main_image }}" alt="{{ product.name }}" fetchpriority="high" data-ss-main-image>
+          {% if images|length > 1 %}
+            <button type="button" class="ss-pdp__prev" data-ss-gallery="-1" aria-label="الصورة السابقة">{% include 'components/silverstar/icon.twig' with { name: 'chevron', size: 22 } %}</button>
+            <button type="button" class="ss-pdp__next" data-ss-gallery="1" aria-label="الصورة التالية">{% include 'components/silverstar/icon.twig' with { name: 'chevron', size: 22 } %}</button>
+          {% endif %}
         </div>
-      {% endif %}
-    </section>
-
-    <section class="ss-pdp__summary">
-      {% if product.brand.name is defined %}
-        <p class="ss-kicker">{{ product.brand.name }}</p>
-      {% else %}
-        <p class="ss-kicker">سيلفر ستار</p>
-      {% endif %}
-
-      <h1>{{ product.name|default('مكنسة سيلفر ستار للجاف والرطب') }}</h1>
-
-      {% if product.subtitle is defined %}
-        <p class="ss-pdp__subtitle">{{ product.subtitle }}</p>
-      {% else %}
-        <p class="ss-pdp__subtitle">تنظيف جاف ورطب مع قوة شفط عالية وتجربة مناسبة للأرضيات الصلبة والسيراميك.</p>
-      {% endif %}
-
-      <div class="ss-pdp__rating">
-        <salla-rating-stars value="{{ product.rating.stars|default(product.rating)|default(5) }}"></salla-rating-stars>
-        <span>تجربة شراء موثوقة</span>
-      </div>
-
-      <div class="ss-pdp__price">
-        {% if product.is_on_sale|default(false) %}
-          <strong>{{ product.sale_price|money }}</strong>
-          <del>{{ product.regular_price|money }}</del>
-        {% elseif product.price is defined %}
-          <strong>{{ product.price|money }}</strong>
+        {% if images|length > 1 or spec %}
+          <div class="ss-pdp__thumbs">
+            {% if images|length > 1 %}
+              {% for image in images %}
+                <button type="button" data-ss-thumb="{{ image.url|default(image) }}" aria-label="الصورة {{ loop.index }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}"><img src="{{ image.url|default(image) }}" alt="" loading="lazy"></button>
+              {% endfor %}
+            {% endif %}
+            {% if spec %}
+              <button type="button" class="ss-button ss-button--outline" data-ss-video="{{ theme.settings.get('ss_product_video', 'https://selia-tech.github.io/videos/video-2025-12-31T10-31-34-857Z-saxd2d.mp4') }}" data-ss-video-title="فيديو الاستخدام">{% include 'components/silverstar/icon.twig' with { name: 'play', size: 17 } %} فيديو الاستخدام</button>
+            {% endif %}
+          </div>
         {% endif %}
-      </div>
+      </section>
 
-      <div class="ss-pdp__trust">
-        <span>ضمان وخدمة ما بعد البيع</span>
-        <span>دفع مرن</span>
-        <span>شحن داخل المملكة</span>
-      </div>
+      <section class="ss-pdp__summary">
+        <p class="ss-pdp__brand">{{ spec ? spec.model : product.brand.name|default('SILVER STAR') }}</p>
+        <h1>{{ product.name }}</h1>
+        {% if product.subtitle|default('') %}<p class="ss-pdp__subtitle">{{ product.subtitle }}</p>{% endif %}
+        {% if product.rating.stars|default(0) %}
+          <p class="ss-pdp__rating">{% include 'components/silverstar/icon.twig' with { name: 'star', size: 18 } %} <strong>{{ product.rating.stars }}</strong>{% if product.rating.count|default(0) %} <span>({{ product.rating.count }} تقييم)</span>{% endif %}</p>
+        {% endif %}
 
-      <div class="ss-pdp__buy-box">
-        {% hook 'product:single.form.start' %}
-        <salla-product-options class="ss-pdp__options" product-id="{{ product.id|default('') }}"></salla-product-options>
-
-        <div class="ss-pdp__quantity">
-          <label for="ss-product-quantity">الكمية</label>
-          <salla-quantity-input id="ss-product-quantity" name="quantity" value="1" min="1"></salla-quantity-input>
+        <div class="ss-pdp__price">
+          <strong data-ss-product-price>{{ (product.is_on_sale|default(false) ? product.sale_price : product.price)|money }}</strong>
+          <del data-ss-product-before{% if not product.is_on_sale|default(false) %} hidden{% endif %}>{{ product.regular_price|default(product.price)|money }}</del>
         </div>
 
-        {% if product.id is defined %}
-          <salla-add-product class="ss-pdp-primary-action" product-id="{{ product.id }}">أضف للسلة الآن</salla-add-product>
-        {% else %}
-          <a class="ss-button ss-button--primary" href="/search?q=سيلفر%20ستار">عرض المنتجات</a>
+        <salla-installment price="{{ product.is_on_sale|default(false) ? product.sale_price : product.price }}"></salla-installment>
+
+        <form class="ss-pdp__form" data-ss-product-form onsubmit="return salla.form.onSubmit('cart.addItem', event);">
+          <input type="hidden" name="id" value="{{ product.id }}">
+          {% hook 'product:single.form.start' %}
+          <salla-product-options product-id="{{ product.id }}"></salla-product-options>
+          <div class="ss-pdp__buy">
+            {% if product.status|default('sale') == 'sale' %}
+              <salla-quantity-input name="quantity" value="1"{% if product.max_quantity|default(0) %} max="{{ product.max_quantity }}"{% endif %} aria-label="الكمية"></salla-quantity-input>
+            {% endif %}
+            <salla-add-product-button data-ss-add type="submit" width="wide" product-id="{{ product.id }}" product-status="{{ product.status|default('sale') }}" product-type="{{ product.type|default('product') }}"{% if product.notify_availability|default(false) %} channels="{{ product.notify_availability.channels|default('') }}"{% endif %}></salla-add-product-button>
+          </div>
+          {% hook 'product:single.form.end' %}
+        </form>
+
+        {% if spec %}
+          <ul class="ss-pdp__points">
+            <li>{% include 'components/silverstar/icon.twig' with { name: 'bolt', size: 18 } %} {{ spec.power }} واط</li>
+            <li>{% include 'components/silverstar/icon.twig' with { name: 'box', size: 18 } %} {{ spec.capacity }} لتر</li>
+            <li>{% include 'components/silverstar/icon.twig' with { name: 'drop', size: 18 } %} جاف ورطب</li>
+            <li>{% include 'components/silverstar/icon.twig' with { name: 'shield', size: 18 } %} ضمان سنتين</li>
+          </ul>
         {% endif %}
-        {% hook 'product:single.form.end' %}
-      </div>
-    </section>
-  </article>
 
-  {% include 'components/silverstar/specs-table.twig' with { product: product } %}
+        <div class="ss-accordion ss-accordion--flat">
+          {% if spec %}{% include 'components/silverstar/specs-table.twig' with { spec: spec } %}{% endif %}
+          <details{% if not spec %} open{% endif %}>
+            <summary>تفاصيل المنتج {% include 'components/silverstar/icon.twig' with { name: 'plus', size: 19 } %}</summary>
+            <div class="ss-rich">
+              {% hook 'product:single.description.start' %}
+              {{ product.description|default('')|raw }}
+              {% hook 'product:single.description' %}
+              <salla-metadata entity-id="{{ product.id }}" entity="product"></salla-metadata>
+            </div>
+          </details>
+          <details>
+            <summary>الشحن والإرجاع والضمان {% include 'components/silverstar/icon.twig' with { name: 'plus', size: 19 } %}</summary>
+            <div class="ss-pdp__links">
+              <a class="ss-button ss-button--outline" href="/redirect/pages/1984079886">سياسة الإرجاع</a>
+              <a class="ss-button ss-button--outline" href="/redirect/pages/429108398">الضمان والصيانة</a>
+            </div>
+          </details>
+        </div>
+      </section>
+    </article>
+  </div>
 
-  <section class="ss-section ss-pdp-details" aria-labelledby="ss-details-title">
-    <div class="ss-section__head ss-section__head--compact">
-      <p class="ss-kicker">تفاصيل الاستخدام</p>
-      <h2 id="ss-details-title">مصممة لتنظيف عملي بلا تعقيد</h2>
-    </div>
-    <div class="ss-rich-content">
-      {% hook 'product:single.description.start' %}
-      {{ product.description|default('مكنسة سيلفر ستار مناسبة للتنظيف الجاف والرطب، وتساعد في سحب الماء من السيراميك والأرضيات الصلبة مع ملحقات متعددة للاستخدام اليومي.')|raw }}
-      {% hook 'product:single.description' %}
+  <section class="ss-section ss-section--tinted" aria-labelledby="ss-related-title">
+    <div class="ss-wrap">
+      {% include 'components/silverstar/heading.twig' with { id: 'ss-related-title', center: false, tag: 'قد يناسبك أيضاً', title: spec ? 'أكمل نظافتك' : 'منتجات مقترحة', text: spec ? 'معطّرات وملحقات. راجع التوافق قبل إضافة قطعة الغيار.' : '' } %}
+      {% if spec %}
+        <salla-products-list class="ss-products ss-products--3" source="selected" source-value="[568772882,498135858,1306989663]" limit="3"></salla-products-list>
+      {% else %}
+        <salla-products-slider source="related" source-value="{{ product.id }}"></salla-products-slider>
+      {% endif %}
     </div>
   </section>
 
-  <section class="ss-section ss-proof ss-proof--pdp" aria-labelledby="ss-pdp-proof-title">
-    <div class="ss-proof__copy">
-      <p class="ss-kicker">قبل الشراء</p>
-      <h2 id="ss-pdp-proof-title">شاهد أداء التجفيف</h2>
-      <p>الفيديو القصير يساعد العميل على فهم فرق الجاف والرطب وتجفيف السيراميك قبل إضافة المنتج للسلة.</p>
+  <section class="ss-section" aria-labelledby="ss-comments-title">
+    <div class="ss-wrap">
+      {% include 'components/silverstar/heading.twig' with { id: 'ss-comments-title', center: false, tag: 'تجارب العملاء', title: 'التقييمات', text: '' } %}
+      <salla-comments item-id="{{ product.id }}" type="product" hide-title></salla-comments>
     </div>
-    <figure class="ss-proof__media">
-      <video controls preload="metadata" poster="{{ 'images/ceramic-drying-banner.png'|asset }}">
-        <source src="{{ 'videos/ceramic-dry-demo.mp4'|asset }}" type="video/mp4">
-        المتصفح لا يدعم تشغيل الفيديو.
-      </video>
-    </figure>
   </section>
 
-  {% component comments %}
-  {% component product.similar-products %}
-
-  {% set sticky_add_to_cart_enabled = theme.settings.sticky_add_to_cart is not defined ? true : theme.settings.sticky_add_to_cart %}
-  {% if sticky_add_to_cart_enabled %}
-    <div class="ss-sticky-buy" data-ss-sticky-buy hidden>
-      <div>
-        <strong>{{ product.name|default('مكنسة سيلفر ستار') }}</strong>
-        {% if product.price is defined %}
-          <span>{{ product.price|money }}</span>
-        {% endif %}
-      </div>
-      <button class="ss-button ss-button--primary" type="button" data-ss-sticky-add>أضف للسلة</button>
+  {% if theme.settings.get('sticky_add_to_cart', true) and product.status|default('sale') == 'sale' %}
+    <div class="ss-sticky-buy" data-ss-sticky-buy>
+      <b class="ss-price" data-ss-product-price>{{ (product.is_on_sale|default(false) ? product.sale_price : product.price)|money }}</b>
+      <button type="button" class="ss-button ss-button--primary" data-ss-sticky-add>{% include 'components/silverstar/icon.twig' with { name: 'bag', size: 18 } %} أضف للسلة</button>
     </div>
   {% endif %}
 {% endblock %}

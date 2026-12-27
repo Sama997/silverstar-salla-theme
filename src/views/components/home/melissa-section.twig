@@ -1,0 +1,15 @@
+{% set c = component|default({}) %}
+{# الزوج يظهر كاملاً أو لا يظهر: السكربت يخفي القسم إذا غاب أحد المنتجين من سلة #}
+{% set wavy_id = c.wavy_id|default('1152816961') %}
+{% set dryer_id = c.dryer_id|default('627773870') %}
+<section id="melissa" class="ss-section" data-ss-pair="{{ wavy_id }},{{ dryer_id }}" aria-labelledby="ss-melissa-title">
+  <div class="ss-wrap">
+    <div class="ss-melissa">
+      {% include 'components/silverstar/heading.twig' with { id: 'ss-melissa-title', center: false, tag: c.tag|default('MELISSA'), title: c.title|default('لمسة ميليسا للعناية بالشعر'), text: c.text|default('الويفي والاستشوار ضمن مجموعة واحدة.') } %}
+      <ul>
+        <li><a href="{{ c.url|default('/category/gAeyeg') }}" data-ss-product-link="{{ wavy_id }}">{{ c.wavy_label|default('الويفي') }}</a></li>
+        <li><a href="{{ c.url|default('/category/gAeyeg') }}" data-ss-product-link="{{ dryer_id }}">{{ c.dryer_label|default('الاستشوار') }}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

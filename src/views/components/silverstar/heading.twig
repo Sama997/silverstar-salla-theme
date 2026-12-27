@@ -1,0 +1,5 @@
+<div class="ss-heading{{ center|default(false) ? ' ss-heading--center' : '' }}">
+  {% if tag|default('') %}<p class="ss-heading__tag">{{ tag }}</p>{% endif %}
+  <h2 id="{{ id }}">{{ title }}</h2>
+  {% if text|default('') %}<p class="ss-heading__text">{{ text }}</p>{% endif %}
+</div>

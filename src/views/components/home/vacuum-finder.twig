@@ -1,0 +1,44 @@
+{% set c = component|default({}) %}
+{% set results = [
+  { key: 'small', title: c.small_title|default('نوصي بموديل 15 لتر'), use: c.small_use|default('للشقق والتنظيف اليومي'), image: c.small_image|default('images/store/a0.webp'|asset), url: c.small_url|default('/OEDewr') },
+  { key: 'large', title: c.large_title|default('نوصي بموديل 30 لتر'), use: c.large_use|default('للفلل والمساحات الواسعة'), image: c.large_image|default('images/store/b0.webp'|asset), url: c.large_url|default('/VqRjKrQ') }
+] %}
+{% set questions = [
+  { title: c.q1|default('ما نوع المساحة التي تنظّفها؟'), small: c.q1_small|default('شقة أو مساحة صغيرة'), large: c.q1_large|default('فيلا أو مساحة كبيرة') },
+  { title: c.q2|default('ما طبيعة التنظيف غالباً؟'), small: c.q2_small|default('تنظيف يومي خفيف'), large: c.q2_large|default('سوائل بكثرة وتنظيف مكثّف') }
+] %}
+<section id="finder" class="ss-section" aria-labelledby="ss-finder-title">
+  <div class="ss-wrap">
+    <div class="ss-finder">
+      {% include 'components/silverstar/heading.twig' with { id: 'ss-finder-title', center: false, tag: c.tag|default('دليل الاختيار'), title: c.title|default('أي مكنسة تناسبك؟'), text: c.text|default('ما زلت محتاراً بعد المقارنة؟ أجب عن سؤالين وسنقترح الموديل الأنسب لاستخدامك.') } %}
+      <div class="ss-finder__card" data-ss-finder>
+        <div class="ss-finder__top"><span data-ss-finder-label>السؤال 1 من 2</span><span class="ss-finder__bars" aria-hidden="true"><i class="is-on"></i><i></i></span></div>
+        <div aria-live="polite">
+          {% for question in questions %}
+            <div data-ss-finder-step{% if not loop.first %} hidden{% endif %}>
+              <h3>{{ question.title }}</h3>
+              <div class="ss-finder__options">
+                <button type="button" class="ss-button ss-button--outline" data-ss-answer="small">{{ question.small }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</button>
+                <button type="button" class="ss-button ss-button--outline" data-ss-answer="large">{{ question.large }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</button>
+              </div>
+              {% if not loop.first %}<button type="button" class="ss-link-button" data-ss-finder-back>السؤال السابق</button>{% endif %}
+            </div>
+          {% endfor %}
+          {% for result in results %}
+            <div class="ss-finder__result" data-ss-finder-result="{{ result.key }}" hidden>
+              <img src="{{ result.image }}" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>{{ result.title }}</h3>
+                <p>{{ result.use }}</p>
+                <div class="ss-finder__actions">
+                  <a class="ss-button ss-button--primary" href="{{ result.url }}">عرض المكنسة {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</a>
+                  <button type="button" class="ss-button ss-button--outline" data-ss-finder-reset>ابدأ من جديد</button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
