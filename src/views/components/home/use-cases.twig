@@ -1,0 +1,25 @@
+{% set c = component|default({}) %}
+{% set uses = c.uses|default([
+  { title: 'شفط السوائل', image: 'images/store/use0.webp'|asset, url: '/wGvgpx' },
+  { title: 'تجفيف بعد المسح', image: 'images/store/use1.webp'|asset, url: '/wGvgpx' },
+  { title: 'كنس الأرضيات', image: 'images/store/use2.webp'|asset, url: '/aDbxBg' },
+  { title: 'زوايا الكنب', image: 'images/store/use3.webp'|asset, url: '/XvBKwd' },
+  { title: 'تنظيف المكيف', image: 'images/store/use4.webp'|asset, url: '/qBjdvv' },
+  { title: 'الزوايا والوزرات', image: 'images/store/use5.webp'|asset, url: '/XvBKwd' },
+  { title: 'تنظيف السجاد', image: 'images/store/use6.webp'|asset, url: '/NoEGea' },
+  { title: 'تنظيف الكنب', image: 'images/store/use7.webp'|asset, url: '/qBjdvv' },
+  { title: 'الأقمشة والوسائد', image: 'images/store/use8.webp'|asset, url: '/qBjdvv' }
+]) %}
+<section id="uses" class="ss-section" aria-labelledby="ss-uses-title">
+  <div class="ss-wrap">
+    {% include 'components/silverstar/heading.twig' with { id: 'ss-uses-title', center: false, tag: c.tag|default('أكثر من مجرد مكنسة'), title: c.title|default('لكل مهمة، الملحق المناسب'), text: c.text|default('9 استخدامات تساعدك على تنظيف الأسطح والزوايا المختلفة.') } %}
+    <div class="ss-uses">
+      {% for use in uses %}
+        <a href="{{ use.url|default('/category/VDbQmv') }}">
+          <img src="{{ use.image }}" alt="" loading="lazy" decoding="async">
+          <span>{{ use.title }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 14 } %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

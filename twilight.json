@@ -1,114 +1,1361 @@
 {
-    "name": {
-        "ar": "Silver Star Celia Premium",
-        "en": "Silver Star Celia Premium"
+  "name": {
+    "ar": "Silver Star Celia Premium",
+    "en": "Silver Star Celia Premium"
+  },
+  "repository": "https://github.com/Sama997/silverstar-salla-theme",
+  "author_email": "support@silverstar14.com",
+  "support_url": "https://silverstar14.com",
+  "description": {
+    "ar": "ثيم عربي فاخر لمتجر سيلفر ستار، مخصص للمكانس عالية التحمل للتنظيف الجاف والرطب وتجفيف السيراميك مع تجربة شراء واضحة وسريعة.",
+    "en": "A premium Arabic RTL Salla theme for Silver Star wet and dry heavy-duty vacuum cleaners with a clean conversion-focused shopping experience."
+  },
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-featured-products",
+    "component-fixed-banner",
+    "filters",
+    "component-products-slider",
+    "component-fixed-products",
+    "component-store-features",
+    "component-photos-slider",
+    "component-youtube",
+    "component-testimonials",
+    "menu-images",
+    "component-parallax-background"
+  ],
+  "settings": [
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تثبيت زر الإضافة للسلة أسفل شاشة الجوال",
+      "description": null,
+      "id": "sticky_add_to_cart",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
     },
-    "repository": "https://github.com/Sama997/silverstar-salla-theme",
-    "author_email": "support@silverstar14.com",
-    "support_url": "https://silverstar14.com",
-    "description": {
-        "ar": "ثيم عربي فاخر لمتجر سيلفر ستار، مخصص للمكانس عالية التحمل للتنظيف الجاف والرطب وتجفيف السيراميك مع تجربة شراء واضحة وسريعة.",
-        "en": "A premium Arabic RTL Salla theme for Silver Star wet and dry heavy-duty vacuum cleaners with a clean conversion-focused shopping experience."
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "استخدام ترتيب الصفحة الرئيسية الجاهز",
+      "description": "عند الإيقاف تُعرض العناصر التي ترتّبها من صفحة تصميم المتجر.",
+      "id": "ss_ready_home",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
     },
-    "features": [
-        "mega-menu",
-        "fonts",
-        "color",
-        "breadcrumb",
-        "unite-cards-height",
-        "component-featured-products",
-        "component-fixed-banner",
-        "filters",
-        "component-products-slider",
-        "component-fixed-products",
-        "component-store-features",
-        "component-photos-slider",
-        "component-youtube",
-        "component-testimonials",
-        "menu-images",
-        "component-parallax-background"
-    ],
-    "settings": [
+    {
+      "type": "string",
+      "icon": "sicon-typography",
+      "label": "الإعلان العلوي الأول",
+      "id": "ss_notice_1",
+      "format": "text",
+      "required": false,
+      "value": "شحن مجاني على المنتجات المؤهلة",
+      "multilanguage": true
+    },
+    {
+      "type": "string",
+      "icon": "sicon-typography",
+      "label": "الإعلان العلوي الثاني",
+      "id": "ss_notice_2",
+      "format": "text",
+      "required": false,
+      "value": "ضمان سنتين على المكانس",
+      "multilanguage": true
+    },
+    {
+      "type": "string",
+      "icon": "sicon-typography",
+      "label": "رابط فيديو الاستخدام في صفحة المكنسة",
+      "id": "ss_product_video",
+      "format": "text",
+      "required": false,
+      "value": "https://selia-tech.github.io/videos/video-2025-12-31T10-31-34-857Z-saxd2d.mp4"
+    }
+  ],
+  "components": [
+    {
+      "key": "41e8cbe9-7f3a-4f23-b279-5c514bd60d37",
+      "title": {
+        "ar": "واجهة سيلفر ستار",
+        "en": "Silver Star Hero"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.hero",
+      "fields": [
         {
-            "type": "boolean",
-            "icon": "sicon-toggle-off",
-            "label": "تثبيت زر الإضافة للسلة أسفل شاشة الجوال",
-            "description": null,
-            "id": "sticky_add_to_cart",
-            "format": "switch",
-            "required": false,
-            "value": true,
-            "selected": true
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "خبرة سعودية في التنظيف",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "جاف ورطب.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "تكملة العنوان الملوّنة",
+          "id": "title_accent",
+          "format": "text",
+          "required": false,
+          "value": "بجهاز واحد.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "من الغبار إلى السوائل. قارن بين سعة 15 و30 لتر واختر الأنسب لبيتك.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص الزر الأساسي",
+          "id": "primary_label",
+          "format": "text",
+          "required": false,
+          "value": "اختر مكنستك",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط الزر الأساسي",
+          "id": "primary_url",
+          "format": "text",
+          "required": false,
+          "value": "#finder"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص الزر الثاني",
+          "id": "secondary_label",
+          "format": "text",
+          "required": false,
+          "value": "قارن الموديلات",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط الزر الثاني",
+          "id": "secondary_url",
+          "format": "text",
+          "required": false,
+          "value": "#compare"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "صور الموديلات",
+          "id": "slides",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "موديل",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة سطح المكتب",
+              "id": "slides.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الجوال",
+              "id": "slides.image_mobile",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رقم الموديل",
+              "id": "slides.model",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "السعة باللتر",
+              "id": "slides.capacity",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "القدرة بالواط",
+              "id": "slides.power",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الاستخدام المناسب",
+              "id": "slides.use",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            }
+          ]
         }
-    ],
-    "components": [
+      ]
+    },
+    {
+      "key": "3bd70910-28f6-4d2e-b6b8-2e6d3aa4d29d",
+      "title": {
+        "ar": "شريط المزايا",
+        "en": "Advantages Bar"
+      },
+      "icon": "sicon-shield-check",
+      "path": "home.trust-bar",
+      "fields": [
         {
-            "key": "41e8cbe9-7f3a-4f23-b279-5c514bd60d37",
-            "title": {
-                "ar": "واجهة سيلفر ستار الرئيسية",
-                "en": "Silver Star Hero"
-            },
-            "icon": "sicon-image-carousel",
-            "path": "home.hero",
-            "fields": [
-                {
-                    "type": "static",
-                    "format": "description",
-                    "id": "silverstar-hero-desc",
-                    "value": "<div>واجهة رئيسية عربية لمنتجات سيلفر ستار ومزايا الجاف والرطب.</div>"
-                }
-            ]
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
         },
         {
-            "key": "3bd70910-28f6-4d2e-b6b8-2e6d3aa4d29d",
-            "title": {
-                "ar": "المزايا التقنية",
-                "en": "Technical Advantages"
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "المزايا",
+          "id": "advantages",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 8,
+          "item_label": "ميزة",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الأيقونة: drop أو box أو grid أو tool أو shield أو truck",
+              "id": "advantages.icon",
+              "format": "text",
+              "required": false,
+              "value": ""
             },
-            "icon": "sicon-bolt",
-            "path": "home.technical-advantages",
-            "fields": [
-                {
-                    "type": "static",
-                    "format": "description",
-                    "id": "silverstar-advantages-desc",
-                    "value": "<div>قسم يبرز قوة المحرك، التنظيف الجاف والرطب، وتجفيف السيراميك.</div>"
-                }
-            ]
-        },
-        {
-            "key": "356d7d28-d8f8-4040-bd15-34593131e0d1",
-            "title": {
-                "ar": "مقارنة المقاسات",
-                "en": "Vacuum Size Comparison"
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "العنوان",
+              "id": "advantages.title",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
             },
-            "icon": "sicon-layout-grid",
-            "path": "home.comparison",
-            "fields": [
-                {
-                    "type": "static",
-                    "format": "description",
-                    "id": "silverstar-comparison-desc",
-                    "value": "<div>جدول مقارنة يساعد العميل على اختيار السعة المناسبة.</div>"
-                }
-            ]
-        },
-        {
-            "key": "1ebca14b-57dd-4e77-b7ab-fb5e7b658900",
-            "title": {
-                "ar": "فيديو التجربة",
-                "en": "Proof Video"
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الوصف",
+              "id": "advantages.text",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
             },
-            "icon": "sicon-video",
-            "path": "home.proof",
-            "fields": [
-                {
-                    "type": "static",
-                    "format": "description",
-                    "id": "silverstar-proof-desc",
-                    "value": "<div>قسم فيديو لعرض تجربة التجفيف والتنظيف الرطب.</div>"
-                }
-            ]
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الرابط",
+              "id": "advantages.url",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "key": "6553798c-9248-5d44-ac31-11a45f5ed098",
+      "title": {
+        "ar": "مقارنة قبل وبعد",
+        "en": "Before and After"
+      },
+      "icon": "sicon-layout-grid",
+      "path": "home.before-after",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "أكثر من مجرد مكنسة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "انسكب سائل؟ شفطه بنفس المكنسة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "حرّك المؤشر لمقارنة الأرضية قبل الشفط وبعده من نفس التجربة.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-e4e35a60",
+          "value": "<div>ارفع الصورتين معاً لنفس المشهد. إذا رُفعت صورة واحدة فقط يختفي القسم.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة قبل",
+          "id": "before_image",
+          "format": "image",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة بعد",
+          "id": "after_image",
+          "format": "image",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط الفيديو",
+          "id": "video_url",
+          "format": "text",
+          "required": false,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "356d7d28-d8f8-4040-bd15-34593131e0d1",
+      "title": {
+        "ar": "مقارنة الموديلات",
+        "en": "Model Comparison"
+      },
+      "icon": "sicon-layout-grid",
+      "path": "home.model-compare",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "اختيار سيلفر ستار",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "موديلان. قوة لكل مساحة.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "قارن السعة والقوة لتعرف أي مكنسة تناسب احتياجك.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-c1a59069",
+          "value": "<div>السعر يُقرأ من سلة برقم المنتج ولا يُكتب هنا.</div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "الموديلات",
+          "id": "models",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "موديل",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رقم المنتج في سلة",
+              "id": "models.product_id",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "الصورة",
+              "id": "models.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الشارة",
+              "id": "models.badge",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رقم الموديل",
+              "id": "models.model",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "السعة باللتر",
+              "id": "models.capacity",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "القدرة بالواط",
+              "id": "models.power",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الاستخدام المناسب",
+              "id": "models.use",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رابط المنتج",
+              "id": "models.url",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1ebca14b-57dd-4e77-b7ab-fb5e7b658900",
+      "title": {
+        "ar": "قصص الفيديو",
+        "en": "Video Stories"
+      },
+      "icon": "sicon-video",
+      "path": "home.video-stories",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "على أرض الواقع",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "شاهد الفرق بنفسك",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "مقاطع قصيرة تُظهر أداء المكنسة مع الغبار والسوائل.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-25e611e9",
+          "value": "<div>لا يُحمّل الفيديو إلا بعد ضغط العميل.</div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "المقاطع",
+          "id": "stories",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 10,
+          "item_label": "مقطع",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "العنوان",
+              "id": "stories.title",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الغلاف",
+              "id": "stories.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رابط الفيديو mp4",
+              "id": "stories.video",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fb3d8957-9441-53dd-b847-06ce6be4d085",
+      "title": {
+        "ar": "مختار المكنسة",
+        "en": "Vacuum Finder"
+      },
+      "icon": "sicon-search",
+      "path": "home.vacuum-finder",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "دليل الاختيار",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "أي مكنسة تناسبك؟",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "ما زلت محتاراً بعد المقارنة؟ أجب عن سؤالين وسنقترح الموديل الأنسب لاستخدامك.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الأول",
+          "id": "q1",
+          "format": "text",
+          "required": false,
+          "value": "ما نوع المساحة التي تنظّفها؟",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الأول: خيار 15 لتر",
+          "id": "q1_small",
+          "format": "text",
+          "required": false,
+          "value": "شقة أو مساحة صغيرة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الأول: خيار 30 لتر",
+          "id": "q1_large",
+          "format": "text",
+          "required": false,
+          "value": "فيلا أو مساحة كبيرة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الثاني",
+          "id": "q2",
+          "format": "text",
+          "required": false,
+          "value": "ما طبيعة التنظيف غالباً؟",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الثاني: خيار 15 لتر",
+          "id": "q2_small",
+          "format": "text",
+          "required": false,
+          "value": "تنظيف يومي خفيف",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "السؤال الثاني: خيار 30 لتر",
+          "id": "q2_large",
+          "format": "text",
+          "required": false,
+          "value": "سوائل بكثرة وتنظيف مكثّف",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "توصية 15 لتر",
+          "id": "small_title",
+          "format": "text",
+          "required": false,
+          "value": "نوصي بموديل 15 لتر",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "وصف توصية 15 لتر",
+          "id": "small_use",
+          "format": "text",
+          "required": false,
+          "value": "للشقق والتنظيف اليومي",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة 15 لتر",
+          "id": "small_image",
+          "format": "image",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط 15 لتر",
+          "id": "small_url",
+          "format": "text",
+          "required": false,
+          "value": "/OEDewr"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "توصية 30 لتر",
+          "id": "large_title",
+          "format": "text",
+          "required": false,
+          "value": "نوصي بموديل 30 لتر",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "وصف توصية 30 لتر",
+          "id": "large_use",
+          "format": "text",
+          "required": false,
+          "value": "للفلل والمساحات الواسعة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة 30 لتر",
+          "id": "large_image",
+          "format": "image",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط 30 لتر",
+          "id": "large_url",
+          "format": "text",
+          "required": false,
+          "value": "/VqRjKrQ"
+        }
+      ]
+    },
+    {
+      "key": "1958e4bf-5486-59c5-ad18-9a14d158c269",
+      "title": {
+        "ar": "استخدامات المكنسة",
+        "en": "Use Cases"
+      },
+      "icon": "sicon-grid",
+      "path": "home.use-cases",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "أكثر من مجرد مكنسة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "لكل مهمة، الملحق المناسب",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "9 استخدامات تساعدك على تنظيف الأسطح والزوايا المختلفة.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "الاستخدامات",
+          "id": "uses",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 9,
+          "item_label": "استخدام",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الاسم",
+              "id": "uses.title",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "الصورة",
+              "id": "uses.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الرابط",
+              "id": "uses.url",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9eec4b3e-4446-5731-85fc-4599265dcd63",
+      "title": {
+        "ar": "بكجات التنظيف والروائح",
+        "en": "Cleaning Bundles"
+      },
+      "icon": "sicon-box",
+      "path": "home.cleaning-bundle",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "تنظيف وتعطير",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "من أول شفطة إلى آخر لمسة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "المكنسة مع بكج سيلفر كلين منتج مستقل. ويمكن شراء الروائح الأربع بشكل منفصل.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "أرقام منتجات البكجات في سلة، مفصولة بفاصلة",
+          "id": "product_ids",
+          "format": "text",
+          "required": false,
+          "value": "1042199486,1957107481,524717619"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "عنوان الروائح",
+          "id": "scents_title",
+          "format": "text",
+          "required": false,
+          "value": "الروائح العطرية للأرضيات",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "الروائح",
+          "id": "scents",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 8,
+          "item_label": "رائحة",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الاسم",
+              "id": "scents.title",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رقم المنتج في سلة",
+              "id": "scents.product_id",
+              "format": "text",
+              "required": false,
+              "value": ""
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "الصورة",
+              "id": "scents.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "رابط المنتج",
+              "id": "scents.url",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "0be3cc1b-7b56-5690-8811-bfcffcd9d7b4",
+      "title": {
+        "ar": "قطع الغيار",
+        "en": "Spare Parts"
+      },
+      "icon": "sicon-settings",
+      "path": "home.spare-parts",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "عناية تدوم",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "جهازك يحتاج قطعة؟",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "رؤوس تنظيف، خراطيم، وأعمدة أصلية. اعثر على القطعة المناسبة لموديلك.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص الزر",
+          "id": "button_label",
+          "format": "text",
+          "required": false,
+          "value": "تصفّح قطع الغيار",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط الزر",
+          "id": "button_url",
+          "format": "text",
+          "required": false,
+          "value": "/category/VDbQmv"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "القطع",
+          "id": "parts",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "قطعة",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الاسم",
+              "id": "parts.title",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "الصورة",
+              "id": "parts.image",
+              "format": "image",
+              "required": false,
+              "value": null
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الرابط",
+              "id": "parts.url",
+              "format": "text",
+              "required": false,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "d5e43479-ff0d-521d-b968-80d925aa4de5",
+      "title": {
+        "ar": "آراء العملاء",
+        "en": "Testimonials"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.testimonials",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "من تجارب العملاء",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "رأي من جرّبها",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "آراء منشورة من عملاء متجر سيلفر ستار.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-c5dd12ba",
+          "value": "<div>الآراء تُقرأ تلقائياً من تقييمات متجرك في سلة.</div>"
+        }
+      ]
+    },
+    {
+      "key": "39e46acc-c3c3-5a93-8790-a5f8d5d91f2a",
+      "title": {
+        "ar": "قسم ميليسا",
+        "en": "Melissa Section"
+      },
+      "icon": "sicon-star",
+      "path": "home.melissa-section",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "MELISSA",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "لمسة ميليسا للعناية بالشعر",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "الويفي والاستشوار ضمن مجموعة واحدة.",
+          "multilanguage": true
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-fa2f7ab2",
+          "value": "<div>يظهر القسم فقط إذا كان المنتجان متاحين معاً في سلة.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رقم منتج الويفي",
+          "id": "wavy_id",
+          "format": "text",
+          "required": false,
+          "value": "1152816961"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "اسم الويفي",
+          "id": "wavy_label",
+          "format": "text",
+          "required": false,
+          "value": "الويفي",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رقم منتج الاستشوار",
+          "id": "dryer_id",
+          "format": "text",
+          "required": false,
+          "value": "627773870"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "اسم الاستشوار",
+          "id": "dryer_label",
+          "format": "text",
+          "required": false,
+          "value": "الاستشوار",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط القسم",
+          "id": "url",
+          "format": "text",
+          "required": false,
+          "value": "/category/gAeyeg"
+        }
+      ]
+    },
+    {
+      "key": "e6614f32-b6c0-5466-ae54-70e99ef2383c",
+      "title": {
+        "ar": "الأسئلة الشائعة",
+        "en": "FAQ"
+      },
+      "icon": "sicon-help-circle",
+      "path": "home.faq",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "id": "tag",
+          "format": "text",
+          "required": false,
+          "value": "نسعد بمساعدتك",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "required": false,
+          "value": "الأسئلة الشائعة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "text",
+          "format": "textarea",
+          "required": false,
+          "value": "إجابات سريعة قبل اختيار جهازك وبعد الشراء.",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص الزر",
+          "id": "button_label",
+          "format": "text",
+          "required": false,
+          "value": "الضمان والصيانة",
+          "multilanguage": true
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "رابط الزر",
+          "id": "button_url",
+          "format": "text",
+          "required": false,
+          "value": "/redirect/pages/429108398"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "ss-note-f95157d7",
+          "value": "<div>اترك أي قائمة فارغة ليظهر محتوى التصميم الجاهز، وأضف عناصر لاستبداله بالكامل.</div>"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "الأسئلة",
+          "id": "questions",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 12,
+          "item_label": "سؤال",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "السؤال",
+              "id": "questions.question",
+              "format": "text",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الجواب",
+              "id": "questions.answer",
+              "format": "textarea",
+              "required": false,
+              "value": "",
+              "multilanguage": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

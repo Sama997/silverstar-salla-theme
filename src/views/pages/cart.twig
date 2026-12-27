@@ -1,57 +1,64 @@
 {% extends "layouts.master" %}
 
-{% block title %}السلة | سيلفر ستار{% endblock %}
+{% block title %}سلة التسوّق | سيلفر ستار{% endblock %}
 
 {% block content %}
-  <section class="ss-cart-page">
-    <header class="ss-cart-page__head">
-      <p class="ss-kicker">الخطوة الأخيرة قبل الدفع</p>
-      <h1>سلة الشراء</h1>
-      <p>راجع المنتجات، اختر طريقة الدفع المناسبة، ثم انتقل لإتمام الطلب عبر صفحة الدفع الآمنة في سلة.</p>
-    </header>
+  <section class="ss-cart">
+    <div class="ss-wrap">
+      <div class="ss-heading ss-heading--center">
+        <p class="ss-heading__tag">التسوّق</p>
+        <h1>سلة التسوّق</h1>
+      </div>
 
-    <div class="ss-checkout-steps" aria-label="مراحل الشراء">
-      <span class="is-active">السلة</span>
-      <span>بيانات التوصيل</span>
-      <span>الدفع</span>
-      <span>تأكيد الطلب</span>
-    </div>
+      {% if cart.items|default([])|length %}
+        <div class="ss-cart__layout">
+          <section class="ss-cart__items" aria-label="منتجات السلة">
+            {% hook 'cart:items.start' %}
+            {% for item in cart.items %}
+              {% set item_name = item.product_name|default(item.name|default(item.product.name|default('منتج'))) %}
+              {% set item_image = item.product_image|default(item.product.image.url|default(item.image|default(''))) %}
+              <form class="ss-cart-item" id="item-{{ item.id }}" data-ss-cart-item="{{ item.id }}" onchange="salla.form.onChange('cart.updateItem', event)" onsubmit="return false">
+                <input type="hidden" name="id" value="{{ item.id }}">
+                <a class="ss-cart-item__image" href="{{ item.url|default('#') }}" aria-hidden="true" tabindex="-1"><img src="{{ item_image }}" alt="" loading="lazy"></a>
+                <div class="ss-cart-item__body">
+                  <h2><a href="{{ item.url|default('#') }}">{{ item_name }}</a></h2>
+                  {% if item.options|default('') %}<salla-product-options options="{{ item.options is iterable ? item.options|json_encode : item.options }}" product-id="{{ item.product_id|default('') }}"></salla-product-options>{% endif %}
+                  <div class="ss-cart-item__row">
+                    <salla-quantity-input cart-item-id="{{ item.id }}" name="quantity" value="{{ item.quantity|default(1) }}"{% if item.max_quantity|default(0) %} max="{{ item.max_quantity }}"{% endif %} aria-label="كمية {{ item_name }}"></salla-quantity-input>
+                    <strong class="ss-price" data-ss-item-total>{{ item.total|default(item.price)|money }}</strong>
+                    <button type="button" class="ss-icon-button" data-ss-cart-remove="{{ item.id }}" aria-label="حذف {{ item_name }}">{% include 'components/silverstar/icon.twig' with { name: 'close', size: 18 } %}</button>
+                  </div>
+                </div>
+              </form>
+            {% endfor %}
+            {% hook 'cart:items.end' %}
+          </section>
 
-    <div class="ss-cart-layout">
-      <section class="ss-cart-items" aria-label="منتجات السلة">
-        {% hook 'cart:items.start' %}
-        {% if cart.items|default([])|length %}
-          {% for item in cart.items %}
-            <article class="ss-cart-item">
-              <img src="{{ item.product.image.url|default(item.image|default('images/vacuum-pro.png'|asset)) }}" alt="{{ item.name|default('منتج سيلفر ستار') }}" loading="lazy">
-              <div>
-                <h2>{{ item.name|default(item.product.name|default('منتج سيلفر ستار')) }}</h2>
-                <p>جاف ورطب | ضمان وخدمة ما بعد البيع</p>
-                <salla-quantity-input item-id="{{ item.id|default('') }}" value="{{ item.quantity|default(1) }}" min="1"></salla-quantity-input>
-              </div>
-              <strong>{{ item.total|default(item.price)|money }}</strong>
-            </article>
-          {% endfor %}
-        {% else %}
-          <div class="ss-empty-state">
-            <h2>سلتك فارغة</h2>
-            <p>ابدأ باختيار مكنسة 15 لتر أو 30 لتر حسب احتياجك.</p>
-            <a class="ss-button ss-button--primary" href="/search?q=مكنسة%20سيلفر%20ستار">تسوق الآن</a>
-          </div>
-        {% endif %}
-        {% hook 'cart:items.end' %}
-      </section>
-
-      <aside class="ss-cart-summary" aria-label="ملخص الطلب">
-        <h2>ملخص الطلب</h2>
-        <salla-cart-summary></salla-cart-summary>
-        <div class="ss-cart-summary__trust">
-          <span>دفع آمن</span>
-          <span>تابي وتمارا حسب التوفر</span>
-          <span>شحن داخل المملكة</span>
+          <aside class="ss-cart__summary" aria-label="ملخص الطلب">
+            {% hook 'cart:summary.start' %}
+            <div class="ss-cart__shipping" data-ss-free-shipping{% if not cart.free_shipping_bar|default(false) %} hidden{% endif %} aria-live="polite">
+              <p data-ss-free-shipping-text>{% if cart.free_shipping_bar.has_free_shipping|default(false) %}بلغت حد الشحن المجاني{% else %}تبقّى {{ cart.free_shipping_bar.remaining|default(0)|money }} للشحن المجاني{% endif %}</p>
+              <progress max="100" value="{{ cart.free_shipping_bar.percent|default(0) }}" aria-label="التقدّم نحو الشحن المجاني"></progress>
+            </div>
+            <salla-cart-coupons></salla-cart-coupons>
+            <dl>
+              <div><dt>المجموع الفرعي</dt><dd data-ss-cart-subtotal>{{ cart.sub_total|default(0)|money }}</dd></div>
+              <div data-ss-cart-discount-row{% if not cart.total_discount|default(cart.discount|default(0)) %} hidden{% endif %}><dt>الخصم</dt><dd data-ss-cart-discount>{{ cart.total_discount|default(cart.discount|default(0))|money }}</dd></div>
+              <div class="ss-cart__total"><dt>المجموع</dt><dd data-ss-cart-total>{{ cart.total|default(0)|money }}</dd></div>
+            </dl>
+            <p class="ss-cart__note">يُحسب الشحن والدفع النهائي في صفحة إتمام الطلب.</p>
+            {% hook 'cart:summary.end' %}
+            <button type="button" class="ss-button ss-button--primary" data-ss-checkout>إتمام الطلب {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 18 } %}</button>
+          </aside>
         </div>
-        <a class="ss-button ss-button--primary ss-button--full" href="/checkout">إتمام الطلب</a>
-      </aside>
+      {% else %}
+        <div class="ss-empty">
+          <span>{% include 'components/silverstar/icon.twig' with { name: 'bag', size: 27 } %}</span>
+          <h2>سلتك فارغة</h2>
+          <p>ابدأ باختيار المكنسة أو منتجات العناية التي تناسبك.</p>
+          <a class="ss-button ss-button--primary" href="/category/rxzYvQ">تصفّح المكانس</a>
+        </div>
+      {% endif %}
     </div>
   </section>
 {% endblock %}

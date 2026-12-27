@@ -1,0 +1,30 @@
+{% set c = component|default({}) %}
+{% set models = c.models|default([
+  { product_id: '591229828', image: 'images/store/b0.webp'|asset, badge: 'الأكثر مبيعاً', model: 'HY30B', capacity: '30', power: '2000', use: 'للفلل والمساحات الواسعة', url: '/VqRjKrQ' },
+  { product_id: '1247436816', image: 'images/store/a0.webp'|asset, badge: 'للتنظيف اليومي', model: 'HY15B', capacity: '15', power: '1800', use: 'للشقق والتنظيف اليومي', url: '/OEDewr' }
+]) %}
+<section id="compare" class="ss-section" aria-labelledby="ss-compare-title">
+  <div class="ss-wrap">
+    {% include 'components/silverstar/heading.twig' with { id: 'ss-compare-title', center: true, tag: c.tag|default('اختيار سيلفر ستار'), title: c.title|default('موديلان. قوة لكل مساحة.'), text: c.text|default('قارن السعة والقوة لتعرف أي مكنسة تناسب احتياجك.') } %}
+    <div class="ss-models">
+      {% for item in models %}
+        <article class="ss-model">
+          <div class="ss-model__image">
+            <img src="{{ item.image }}" alt="مكنسة سيلفر ستار للجاف والرطب {{ item.capacity }} لتر" loading="lazy" decoding="async">
+            {% if item.badge|default('') %}<span class="ss-chip">{{ item.badge }}</span>{% endif %}
+          </div>
+          <div class="ss-model__body">
+            <p class="ss-model__code"><bdi>{{ item.model }}</bdi></p>
+            <h3>{{ item.capacity }} لتر <span>/ {{ item.power }} واط</span></h3>
+            <p class="ss-model__use">{{ item.use|default('') }}</p>
+            <p class="ss-model__type">{% include 'components/silverstar/icon.twig' with { name: 'drop', size: 17 } %} جاف ورطب</p>
+            <div class="ss-model__foot">
+              <b class="ss-price" data-ss-price="{{ item.product_id|default('') }}" hidden></b>
+              <a class="ss-button {{ loop.first ? 'ss-button--primary' : 'ss-button--outline' }}" href="{{ item.url }}">عرض المنتج {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 16 } %}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+{% set c = component|default({}) %}
+{% set questions = c.questions|default([
+  { question: 'ما الفرق بين مكنسة 15 لتر و30 لتر؟', answer: 'سعة 15 لتر بقوة 1800 واط تناسب الاستخدام اليومي والمساحات الأصغر. سعة 30 لتر بقوة 2000 واط تمنحك مساحة أكبر للأتربة والسوائل.' },
+  { question: 'هل المكنسة تعمل على الجاف والرطب؟', answer: 'نعم، الموديلان مصمّمان للتنظيف الجاف والرطب. استخدم الرأس والفلتر المناسبين حسب تعليمات موديلك.' },
+  { question: 'كم مدة الضمان؟', answer: 'ضمان المكانس 24 شهراً وفق سياسة الضمان والصيانة المعتمدة.' },
+  { question: 'هل يمكن شراء قطع الغيار بشكل مستقل؟', answer: 'نعم، تصفّح قسم قطع الغيار وتأكّد من توافق القطعة مع موديل جهازك قبل الطلب.' },
+  { question: 'هل المكنسة والبكج نفس المنتج؟', answer: 'لا، المكنسة وحدها منتج مستقل عن المكنسة مع بكج سيلفر كلين. راجع محتويات المنتج قبل الإضافة للسلة.' },
+  { question: 'أين أجد شروط الإرجاع والشحن؟', answer: 'يمكنك الرجوع إلى سياسة الإرجاع، وتظهر تفاصيل الشحن المتاحة لعنوانك عند إتمام الطلب.' }
+]) %}
+<section id="faq" class="ss-section" aria-labelledby="ss-faq-title">
+  <div class="ss-wrap ss-faq">
+    <div>
+      {% include 'components/silverstar/heading.twig' with { id: 'ss-faq-title', center: false, tag: c.tag|default('نسعد بمساعدتك'), title: c.title|default('الأسئلة الشائعة'), text: c.text|default('إجابات سريعة قبل اختيار جهازك وبعد الشراء.') } %}
+      <a class="ss-button ss-button--outline" href="{{ c.button_url|default('/redirect/pages/429108398') }}">{{ c.button_label|default('الضمان والصيانة') }} {% include 'components/silverstar/icon.twig' with { name: 'arrow', size: 17 } %}</a>
+    </div>
+    <div class="ss-accordion">
+      {% for item in questions %}
+        <details>
+          <summary>{{ item.question }} {% include 'components/silverstar/icon.twig' with { name: 'plus', size: 19 } %}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

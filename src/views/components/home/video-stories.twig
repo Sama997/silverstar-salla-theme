@@ -1,0 +1,24 @@
+{% set c = component|default({}) %}
+{% set stories = c.stories|default([
+  { title: 'جاف ورطب بجهاز واحد', image: 'images/store/story0.webp'|asset, video: 'https://selia-tech.github.io/videos/video-2025-12-31T10-31-34-857Z-saxd2d.mp4' },
+  { title: 'انسكاب كامل؟', image: 'images/store/story1.webp'|asset, video: 'https://cdn.selia-tech.com/videos/silverstar14-com-2026-10-19T17-54-40-530Z-2jbqsu.mp4' },
+  { title: 'لمعة بدون أثر', image: 'images/store/story2.webp'|asset, video: 'https://selia-tech.github.io/videos/video-2025-12-31T21-15-09-377Z-xomttt.mp4' },
+  { title: 'ماء وغبار؟', image: 'images/store/story3.webp'|asset, video: 'https://selia-tech.github.io/videos/video-2026-01-01T07-37-01-261Z-uwmbfz.mp4' },
+  { title: 'سوائل ملوّنة؟', image: 'images/store/story4.webp'|asset, video: 'https://cdn.selia-tech.com/videos/silverstar14-com-2026-10-19T17-57-46-056Z-izeuyh.mp4' }
+]) %}
+<section id="stories" class="ss-section" aria-labelledby="ss-stories-title">
+  <div class="ss-wrap">
+    {% include 'components/silverstar/heading.twig' with { id: 'ss-stories-title', center: false, tag: c.tag|default('على أرض الواقع'), title: c.title|default('شاهد الفرق بنفسك'), text: c.text|default('مقاطع قصيرة تُظهر أداء المكنسة مع الغبار والسوائل.') } %}
+    <div class="ss-stories">
+      {% for story in stories %}
+        {% if story.video|default('') %}
+          <button type="button" class="ss-story" data-ss-video="{{ story.video }}" data-ss-video-title="{{ story.title }}" data-ss-video-poster="{{ story.image|default('') }}">
+            {% if story.image|default('') %}<img src="{{ story.image }}" alt="" loading="lazy" decoding="async">{% endif %}
+            <span class="ss-story__play">{% include 'components/silverstar/icon.twig' with { name: 'play', size: 19 } %}</span>
+            <span class="ss-story__title">{{ story.title }}</span>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

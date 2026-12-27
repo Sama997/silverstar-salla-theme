@@ -1,0 +1,26 @@
+{
+  "color": {
+    "brand": "#004d73",
+    "navy": "#08192b",
+    "ink": "#091c2e",
+    "action": "#a7d6ee",
+    "silver": "#eaf3f9",
+    "attention": "#004d73",
+    "error": "#9b2638",
+    "success": "#17634f",
+    "muted": "#4c6072",
+    "line": "#dce6ee",
+    "mist": "#f2f7fb",
+    "surface": "#ffffff"
+  },
+  "font": {
+    "brand": ["DIN Next Arabic", "Noto Kufi Arabic", "sans-serif"],
+    "previewBody": ["DIN Next Arabic", "IBM Plex Sans Arabic", "sans-serif"],
+    "numberLocale": "ar-SA-u-nu-latn",
+    "sizesPx": {"badge": 12, "body": 16, "label": 14, "titleMobile": 24, "titleDesktop": 32, "heroMobile": 33, "heroDesktop": 55}
+  },
+  "spacingPx": {"1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "12": 48, "sectionMobile": 52, "sectionDesktop": 76},
+  "radiusPx": {"control": 8, "tile": 12, "card": 16, "badge": 999},
+  "layoutPx": {"mobileFrame": 390, "desktopFrame": 1440, "container": 1328, "minTarget": 44},
+  "motion": {"fastMs": 150, "drawerMs": 200, "mediaMs": 300, "easing": "ease-out", "reducedMotion": "instant"}
+}
